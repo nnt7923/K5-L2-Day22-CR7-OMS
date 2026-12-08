@@ -24,7 +24,7 @@ Kết quả gán OMS (8 box) trên CVAT local, task id 35:
 
 Kết quả gán Pose (4 skeleton, task id 36): wb03 có 2 skeleton (S3 và S5), wb04 và wb05 mỗi ảnh 1 skeleton. Mỗi skeleton đủ 17 điểm, `seat` trùng với box person cùng ảnh trong `Phu-OMS`.
 
-Tự kiểm bằng checker của repo (`normalize` rồi `check` trên 2 file của mình): 5 ảnh, 8 box, 4 skeleton, 0 ERROR, 3 REVIEW (đều là `R_PENDING`, do `can_review` bật cho trẻ ở wb03, wb04, wb05, đúng ý đồ).
+Tự kiểm bằng checker của repo (`normalize` rồi `check` trên 2 file của mình): 5 ảnh, 8 box, 4 skeleton, 0 ERROR, 4 REVIEW. Ba mục là `R_PENDING` do `can_review` bật cho trẻ ở wb03, wb04, wb05, đúng ý đồ. Mục thứ tư là `R_SCOPE` ở wb03 (xem ca 2 bên dưới).
 
 ### Ca cần Trường quyết (báo kèm bản before)
 
@@ -33,11 +33,13 @@ Tự kiểm bằng checker của repo (`normalize` rồi `check` trên 2 file c�
 3. **wb03 bàn tay lớn ở giữa (x 440-610, y 430-620).** Chưa rõ của cậu bé hay của phụ nữ. Mình không tính tay này vào box phụ nữ và đặt cổ tay phụ nữ là occluded.
 4. **belt not_fastened cho người lớn** dựa trên việc thấy thân người mà không có dây chéo. wb01 rất tối nên độ chắc chắn thấp hơn các ảnh còn lại.
 5. **Pose wb05 (em bé)**: nằm ngả trong ghế, mặt và đầu bị tay xách che nên các điểm đầu để occluded. Tọa độ các điểm thân và chân là ước lượng, độ chắc chắn thấp.
-6. Tọa độ pose được ước lượng bằng mắt trên ảnh phủ lưới, sai số có thể vượt ±5 px của điểm visible.
+6. **wb03 skeleton cậu bé (S3): `R_SCOPE`.** Checker báo có mốc đầu nhưng chưa đủ 6 điểm visible. Sau khi rà lại trên CVAT mình giữ nguyên nhãn, vì mắt bị mũ che, hông và cổ tay chỉ suy ra được nên để occluded. Theo guideline đây là `UNCERTAIN_SCOPE`, giữ skeleton và box OMS, Trường quyết giữ hay bỏ.
+7. Tọa độ pose được ước lượng bằng mắt trên ảnh phủ lưới, sai số có thể vượt ±5 px của điểm visible.
 
 ## Bằng chứng
 
 - Task CVAT local: `Phu-OMS` (id 35), `Phu-Pose` (id 36).
 - Ảnh liên quan: `d22_wb01.jpg` đến `d22_wb05.jpg`.
 - File export: `Phu_oms.xml`, `Phu_pose.xml` (CVAT for images 1.1, không kèm ảnh).
-- Kết quả checker: 0 ERROR, 3 REVIEW `R_PENDING` (can_review của trẻ).
+- Kết quả checker: 0 ERROR, 4 REVIEW (3 `R_PENDING` do can_review của trẻ, 1 `R_SCOPE` ở wb03).
+- File XML nháp trong repo: `exports/individual/before/Phu_oms.xml`, `Phu_pose.xml` (đã bỏ `<meta>`).
