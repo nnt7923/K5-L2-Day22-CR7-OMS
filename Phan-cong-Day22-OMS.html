@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phân công Day 22 OMS — ca chiều (class-b)</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#fff; --ink:#1d2330; --muted:#5b6474; --line:#e3e6eb;
+    --accent:#2f6fde; --warn:#b4530f; --warnbg:#fff4e8; --ok:#1f7a4d; --okbg:#eaf7f0;
+    --phu:#2f6fde; --phuc:#7a4fd6; --long:#c2410c; --hieu:#0f8a6a; --truong:#1d2330;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+  header{background:var(--ink);color:#fff;padding:28px 20px 22px}
+  header .wrap{max-width:1040px;margin:0 auto}
+  header h1{margin:0 0 4px;font-size:24px;font-weight:650}
+  header p{margin:0;color:#c9cfdb}
+  nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+  nav .wrap{max-width:1040px;margin:0 auto;display:flex;gap:4px;flex-wrap:wrap;padding:8px 12px}
+  nav a{color:var(--ink);text-decoration:none;padding:5px 10px;border-radius:6px;font-size:14px}
+  nav a:hover{background:var(--bg)}
+  main{max-width:1040px;margin:0 auto;padding:20px 16px 60px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:0 0 18px}
+  h2{margin:0 0 12px;font-size:19px}
+  h3{margin:18px 0 8px;font-size:16px}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+  th{background:#f0f2f5;font-weight:600}
+  code,kbd{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;background:#eef1f5;border-radius:4px;padding:1px 5px}
+  pre{background:#1d2330;color:#e8ecf3;border-radius:8px;padding:12px 14px;overflow:auto;font-size:13px;margin:8px 0}
+  pre code{background:none;color:inherit;padding:0}
+  ol li,ul li{margin:3px 0}
+  .note{background:var(--warnbg);border-left:4px solid var(--warn);padding:10px 14px;border-radius:6px;margin:10px 0}
+  .good{background:var(--okbg);border-left:4px solid var(--ok);padding:10px 14px;border-radius:6px;margin:10px 0}
+  .person{border-top:5px solid var(--c)}
+  .person h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .role{font-size:13px;font-weight:600;color:#fff;background:var(--c);border-radius:20px;padding:2px 10px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+  .chip{font-family:Consolas,monospace;font-size:13px;border:1px solid var(--line);background:#fafbfc;border-radius:5px;padding:1px 7px}
+  .chip.pose{border-color:#b9a6ec;background:#f4f0fd}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:760px){.grid2{grid-template-columns:1fr}}
+  .box{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:#fbfcfd}
+  .box h4{margin:0 0 6px;font-size:14px}
+  .copyrow{display:flex;gap:8px;align-items:center;margin:8px 0}
+  button{font:inherit;font-size:13px;border:1px solid var(--accent);color:var(--accent);background:#fff;border-radius:6px;padding:4px 10px;cursor:pointer}
+  button:hover{background:#eef4ff}
+  textarea{width:100%;height:120px;font-family:Consolas,monospace;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:8px}
+  .done{color:var(--ok);font-weight:600}
+  .muted{color:var(--muted)}
+  .tl{display:grid;grid-template-columns:110px 1fr;gap:0}
+  .tl div{padding:8px 10px;border-bottom:1px solid var(--line)}
+  .tl .t{font-weight:600;color:var(--accent)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Phân công Day 22 OMS — Nhóm CR7, ca chiều (class-b)</h1>
+  <p>5 người · mỗi người tạo task trên CVAT local của mình · Trường gộp XML, review và nộp</p>
+</div></header>
+<nav><div class="wrap">
+  <a href="#tongquan">Tổng quan</a><a href="#du-lieu">Lấy dữ liệu</a><a href="#cvat">Tạo task CVAT</a>
+  <a href="#phu">Phú</a><a href="#phuc">Phúc</a><a href="#long">Long</a><a href="#hieu">Hiếu</a><a href="#truong">Trường</a>
+  <a href="#quytac">Quy tắc gán</a><a href="#export">Export &amp; gửi</a>
+</div></nav>
+<main>
+
+<section id="tongquan">
+  <h2>Tổng quan</h2>
+  <p>20 ảnh bài làm <code>d22_wb01.jpg</code>–<code>d22_wb20.jpg</code>. Mỗi người gán trên CVAT local của mình, export XML rồi gửi cho Trường. Trường gộp thành <code>exports/before</code>, đối chiếu với bản gán độc lập của Hiếu, yêu cầu sửa, rồi chốt <code>exports/after</code>.</p>
+  <table>
+    <tr><th>Người</th><th>Vai trò</th><th>Task OMS (box)</th><th>Task Pose (17 điểm)</th><th>File gửi Trường</th></tr>
+    <tr><td><b>Phú</b></td><td>Annotator A</td><td>wb01–wb05 (ảnh trống)</td><td>wb01, wb03, wb04, wb05</td><td><code>Phu_oms.xml</code>, <code>Phu_pose.xml</code></td></tr>
+    <tr><td><b>Phúc</b></td><td>Annotator B</td><td>wb06–wb10 (ảnh trống)</td><td>wb08, wb09, wb13, wb20</td><td><code>Phuc_oms.xml</code>, <code>Phuc_pose.xml</code></td></tr>
+    <tr><td><b>Long</b></td><td>Annotator C (sửa prelabel)</td><td>wb11–wb20 (sửa <code>work_noisy.xml</code>)</td><td>—</td><td><code>Long_oms.xml</code></td></tr>
+    <tr><td><b>Hiếu</b></td><td>Annotator D (gán độc lập lần 2)</td><td>wb08, wb11, wb13, wb15, wb17 (ảnh trống)</td><td>wb08, wb13, wb20</td><td><code>Hieu_oms_lan2.xml</code>, <code>Hieu_pose_lan2.xml</code></td></tr>
+    <tr><td><b>Trường</b></td><td>Lead + Reviewer</td><td colspan="2">Gộp, review, QC 4, quyết định Release/Hold/Rework, nộp bài</td><td>—</td></tr>
+  </table>
+  <h3>Mốc thời gian (tính từ lúc bắt đầu)</h3>
+  <div class="tl">
+    <div class="t">0–30 phút</div><div>Nhận gói ảnh, bật CVAT local, tạo task. Cả nhóm làm calibration trên 4 ảnh <code>d22_c01–c04</code> để thống nhất cách gán.</div>
+    <div class="t">30–120 phút</div><div>Gán lần đầu. <b>Xong là export và gửi XML ngay cho Trường</b> (bản <i>before</i>). Không sửa thêm sau khi gửi.</div>
+    <div class="t">120–180 phút</div><div>Trường review và gửi danh sách lỗi. Annotator sửa trên task của mình rồi export gửi lại (bản <i>after</i>).</div>
+    <div class="t">180–240 phút</div><div>Trường chốt bản cuối, QC, báo cáo, nộp. Mọi người viết xong báo cáo cá nhân.</div>
+  </div>
+</section>
+
+<section id="du-lieu">
+  <h2>Lấy dữ liệu (tất cả annotator)</h2>
+  <ol>
+    <li><b>Nhận gói ảnh từ Trường</b>: file <code>class-b-student.zip</code> gửi qua Zalo/Drive nhóm. <span class="muted">Không tải từ chỗ khác, không dùng gói class-a (ca sáng).</span></li>
+    <li><b>Giải nén ra thư mục NGOÀI repo</b>, ví dụ <code>D:\Day22\class-b-student\</code>. Sau khi giải nén phải thấy:
+      <ul>
+        <li><code>class-b-student\data\images\d22_wb01.jpg</code> … <code>d22_wb20.jpg</code> — 20 ảnh, mỗi ảnh 960×640</li>
+        <li><code>class-b-student\data\prelabels\work_noisy.xml</code> — <b>chỉ Long dùng</b></li>
+      </ul>
+    </li>
+    <li><b>Clone repo của nhóm</b> (để lấy file label và viết báo cáo cá nhân):
+      <pre><code>git clone https://github.com/nnt7923/K5-L23-Day22-CR7-OMS.git</code></pre>
+      <span class="muted">Nếu Trường đổi tên repo, URL sẽ được báo lại trong nhóm.</span> Ảnh calibration <code>d22_c01–c04.jpg</code> có sẵn trong <code>data\images\</code> của repo.</li>
+    <li><b>Bật CVAT local</b> và đăng nhập tại <code>http://localhost:8080</code>.</li>
+  </ol>
+  <div class="note"><b>Không đưa lên GitHub:</b> ảnh JPEG của lớp, file zip, <code>work_noisy.xml</code>. Repo nhóm là public.</div>
+</section>
+
+<section id="cvat">
+  <h2>Tạo task trên CVAT local</h2>
+  <ol>
+    <li><b>Tasks → + → Create a new task</b>. Đặt tên theo bảng của bạn (ví dụ <code>Phu-OMS</code>).</li>
+    <li>Ở phần <b>Labels</b>, chọn tab <b>Raw</b>, xóa hết nội dung cũ, dán JSON tương ứng bên dưới, bấm <b>Done</b>. Task OMS dùng JSON OMS, task Pose dùng JSON Pose. <b>Không tự gõ label bằng tay.</b></li>
+    <li><b>Select files → My computer</b> → chọn đúng các ảnh trong danh sách của bạn từ <code>class-b-student\data\images\</code>. Không đổi tên, không resize ảnh.</li>
+    <li>Bấm <b>Submit &amp; Open</b>. Mở job, kiểm tra đủ số ảnh và đúng tên.</li>
+    <li><b>Chỉ Long:</b> ở trang task chọn <b>Actions → Upload annotations</b>, định dạng <b>CVAT 1.1</b>, chọn <code>work_noisy.xml</code>. Mở ảnh wb11 để thấy box đã hiện.</li>
+  </ol>
+  <div class="grid2">
+    <div class="box">
+      <h4>JSON label OMS (task <code>*-OMS</code>)</h4>
+      <div class="copyrow"><button onclick="cp('oms')">Copy JSON OMS</button><span class="muted" id="oms-ok"></span></div>
+      <textarea id="oms" readonly>[
+  {
+    &quot;name&quot;: &quot;person&quot;,
+    &quot;type&quot;: &quot;rectangle&quot;,
+    &quot;color&quot;: &quot;#3485fb&quot;,
+    &quot;attributes&quot;: [
+      {
+        &quot;name&quot;: &quot;seat&quot;,
+        &quot;input_type&quot;: &quot;select&quot;,
+        &quot;mutable&quot;: true,
+        &quot;values&quot;: [
+          &quot;S1&quot;,
+          &quot;S2&quot;,
+          &quot;S3&quot;,
+          &quot;S4&quot;,
+          &quot;S5&quot;
+        ],
+        &quot;default_value&quot;: &quot;S3&quot;
+      },
+      {
+        &quot;name&quot;: &quot;age&quot;,
+        &quot;input_type&quot;: &quot;select&quot;,
+        &quot;mutable&quot;: true,
+        &quot;values&quot;: [
+          &quot;adult&quot;,
+          &quot;child&quot;
+        ],
+        &quot;default_value&quot;: &quot;adult&quot;
+      },
+      {
+        &quot;name&quot;: &quot;belt&quot;,
+        &quot;input_type&quot;: &quot;select&quot;,
+        &quot;mutable&quot;: true,
+        &quot;values&quot;: [
+          &quot;fastened&quot;,
+          &quot;not_fastened&quot;,
+          &quot;unknown&quot;
+        ],
+        &quot;default_value&quot;: &quot;unknown&quot;
+      },
+      {
+        &quot;name&quot;: &quot;can_review&quot;,
+        &quot;input_type&quot;: &quot;checkbox&quot;,
+        &quot;mutable&quot;: true,
+        &quot;values&quot;: [
+          &quot;false&quot;
+        ],
+        &quot;default_value&quot;: &quot;false&quot;
+      }
+    ]
+  },
+  {
+    &quot;name&quot;: &quot;child_seat&quot;,
+    &quot;type&quot;: &quot;rectangle&quot;,
+    &quot;color&quot;: &quot;#ae76fc&quot;,
+    &quot;attributes&quot;: [
+      {
+        &quot;name&quot;: &quot;seat&quot;,
+        &quot;input_type&quot;: &quot;select&quot;,
+        &quot;mutable&quot;: true,
+        &quot;values&quot;: [
+          &quot;S1&quot;,
+          &quot;S2&quot;,
+          &quot;S3&quot;,
+          &quot;S4&quot;,
+          &quot;S5&quot;
+        ],
+        &quot;default_value&quot;: &quot;S3&quot;
+      }
+    ]
+  },
+  {
+    &quot;name&quot;: &quot;item&quot;,
+    &quot;type&quot;: &quot;rectangle&quot;,
+    &quot;color&quot;: &quot;#f09a32&quot;,
+    &quot;attributes&quot;: [
+      {
+        &quot;name&quot;: &quot;seat&quot;,
+        &quot;input_type&quot;: &quot;select&quot;,
+        &quot;mutable&quot;: true,
+        &quot;values&quot;: [
+          &quot;S1&quot;,
+          &quot;S2&quot;,
+          &quot;S3&quot;,
+          &quot;S4&quot;,
+          &quot;S5&quot;,
+          &quot;floor&quot;,
+          &quot;other&quot;
+        ],
+        &quot;default_value&quot;: &quot;S3&quot;
+      }
+    ]
+  }
+]</textarea>
+      <div class="muted">Cũng có trong repo: <code>config/cvat_oms_labels.json</code></div>
+    </div>
+    <div class="box">
+      <h4>JSON label Pose (task <code>*-Pose</code>)</h4>
+      <div class="copyrow"><button onclick="cp('pose')">Copy JSON Pose</button><span class="muted" id="pose-ok"></span></div>
+      <textarea id="pose" readonly>[
+  {
+    &quot;name&quot;: &quot;person&quot;,
+    &quot;type&quot;: &quot;skeleton&quot;,
+    &quot;color&quot;: &quot;#3485fb&quot;,
+    &quot;attributes&quot;: [
+      {
+        &quot;name&quot;: &quot;seat&quot;,
+        &quot;input_type&quot;: &quot;select&quot;,
+        &quot;mutable&quot;: true,
+        &quot;values&quot;: [
+          &quot;S1&quot;,
+          &quot;S2&quot;,
+          &quot;S3&quot;,
+          &quot;S4&quot;,
+          &quot;S5&quot;
+        ],
+        &quot;default_value&quot;: &quot;S3&quot;
+      }
+    ],
+    &quot;sublabels&quot;: [
+      {
+        &quot;name&quot;: &quot;1&quot;,
+        &quot;type&quot;: &quot;points&quot;,
+        &quot;color&quot;: &quot;#3485fb&quot;,
+        &quot;attributes&quot;: []
+      },
+      {
+        &quot;name&quot;: &quot;2&quot;,
+        &quot;type&quot;: &quot;points&quot;,
+        &quot;color&quot;: &quot;#3485fb&quot;,
+        &quot;attributes&quot;: []
+      },
+      {
+        &quot;name&quot;: &quot;3&quot;,
+        &quot;type&quot;: &quot;points&quot;,
+        &quot;color&quot;: &quot;#3485fb&quot;,
+        &quot;attributes&quot;: []
+      },
+      {
+        &quot;name&quot;: &quot;4&quot;,
+        &quot;type&quot;: &quot;points&quot;,
+        &quot;color&quot;: &quot;#3485fb&quot;,
+        &quot;attributes&quot;: []
+      },
+      {
+        &quot;name&quot;: &quot;5&quot;,
+        &quot;type&quot;: &quot;points&quot;,
+        &quot;color&quot;: &quot;#3485fb&quot;,
+        &quot;attributes&quot;: []
+      },
+      {
+        &quot;name&quot;: &quot;6&quot;,
+        &quot;type&quot;: &quot;points&quot;,
+        &quot;color&quot;: &quot;#3485fb&quot;,
+        &quot;attributes&quot;: []
+      },
+      {
+        &quot;name&quot;: &quot;7&quot;,
+        &quot;type&quot;: &quot;points&quot;,
+        &quot;color&quot;: &quot;#3485fb&quot;,
+        &quot;attributes&quot;: []
+      },
+      {
+        &quot;name&quot;: &quot;8&quot;,
+        &quot;type&quot;: &quot;points&quot;,
+        &quot;color&quot;: &quot;#3485fb&quot;,
+        &quot;attributes&quot;: []
+      },
+      {
+        &quot;name&quot;: &quot;9&quot;,
+        &quot;type&quot;: &quot;points&quot;,
+        &quot;color&quot;: &quot;#3485fb&quot;,
+        &quot;attributes&quot;: []
+      },
+      {
+        &quot;name&quot;: &quot;10&quot;,
+        &quot;type&quot;: &quot;points&quot;,
+        &quot;color&quot;: &quot;#3485fb&quot;,
+        &quot;attributes&quot;: []
+      },
+      {
+        &quot;name&quot;: &quot;11&quot;,
+        &quot;type&quot;: &quot;points&quot;,
+        &quot;color&quot;: &quot;#3485fb&quot;,
+        &quot;attributes&quot;: []
+      },
+      {
+        &quot;name&quot;: &quot;12&quot;,
+        &quot;type&quot;: &quot;points&quot;,
+        &quot;color&quot;: &quot;#3485fb&quot;,
+        &quot;attributes&quot;: []
+      },
+      {
+        &quot;name&quot;: &quot;13&quot;,
+        &quot;type&quot;: &quot;points&quot;,
+        &quot;color&quot;: &quot;#3485fb&quot;,
+        &quot;attributes&quot;: []
+      },
+      {
+        &quot;name&quot;: &quot;14&quot;,
+        &quot;type&quot;: &quot;points&quot;,
+        &quot;color&quot;: &quot;#3485fb&quot;,
+        &quot;attributes&quot;: []
+      },
+      {
+        &quot;name&quot;: &quot;15&quot;,
+        &quot;type&quot;: &quot;points&quot;,
+        &quot;color&quot;: &quot;#3485fb&quot;,
+        &quot;attributes&quot;: []
+      },
+      {
+        &quot;name&quot;: &quot;16&quot;,
+        &quot;type&quot;: &quot;points&quot;,
+        &quot;color&quot;: &quot;#3485fb&quot;,
+        &quot;attributes&quot;: []
+      },
+      {
+        &quot;name&quot;: &quot;17&quot;,
+        &quot;type&quot;: &quot;points&quot;,
+        &quot;color&quot;: &quot;#3485fb&quot;,
+        &quot;attributes&quot;: []
+      }
+    ],
+    &quot;svg&quot;: &quot;&lt;line x1=\&quot;50\&quot; y1=\&quot;15\&quot; x2=\&quot;56\&quot; y2=\&quot;12\&quot; stroke=\&quot;black\&quot; stroke-width=\&quot;0.5\&quot; data-type=\&quot;edge\&quot; data-node-from=\&quot;1\&quot; data-node-to=\&quot;2\&quot;&gt;&lt;/line&gt;&lt;line x1=\&quot;50\&quot; y1=\&quot;15\&quot; x2=\&quot;44\&quot; y2=\&quot;12\&quot; stroke=\&quot;black\&quot; stroke-width=\&quot;0.5\&quot; data-type=\&quot;edge\&quot; data-node-from=\&quot;1\&quot; data-node-to=\&quot;3\&quot;&gt;&lt;/line&gt;&lt;line x1=\&quot;56\&quot; y1=\&quot;12\&quot; x2=\&quot;64\&quot; y2=\&quot;16\&quot; stroke=\&quot;black\&quot; stroke-width=\&quot;0.5\&quot; data-type=\&quot;edge\&quot; data-node-from=\&quot;2\&quot; data-node-to=\&quot;4\&quot;&gt;&lt;/line&gt;&lt;line x1=\&quot;44\&quot; y1=\&quot;12\&quot; x2=\&quot;36\&quot; y2=\&quot;16\&quot; stroke=\&quot;black\&quot; stroke-width=\&quot;0.5\&quot; data-type=\&quot;edge\&quot; data-node-from=\&quot;3\&quot; data-node-to=\&quot;5\&quot;&gt;&lt;/line&gt;&lt;line x1=\&quot;65\&quot; y1=\&quot;29\&quot; x2=\&quot;35\&quot; y2=\&quot;29\&quot; stroke=\&quot;black\&quot; stroke-width=\&quot;0.5\&quot; data-type=\&quot;edge\&quot; data-node-from=\&quot;6\&quot; data-node-to=\&quot;7\&quot;&gt;&lt;/line&gt;&lt;line x1=\&quot;65\&quot; y1=\&quot;29\&quot; x2=\&quot;73\&quot; y2=\&quot;44\&quot; stroke=\&quot;black\&quot; stroke-width=\&quot;0.5\&quot; data-type=\&quot;edge\&quot; data-node-from=\&quot;6\&quot; data-node-to=\&quot;8\&quot;&gt;&lt;/line&gt;&lt;line x1=\&quot;73\&quot; y1=\&quot;44\&quot; x2=\&quot;78\&quot; y2=\&quot;58\&quot; stroke=\&quot;black\&quot; stroke-width=\&quot;0.5\&quot; data-type=\&quot;edge\&quot; data-node-from=\&quot;8\&quot; data-node-to=\&quot;10\&quot;&gt;&lt;/line&gt;&lt;line x1=\&quot;35\&quot; y1=\&quot;29\&quot; x2=\&quot;27\&quot; y2=\&quot;44\&quot; stroke=\&quot;black\&quot; stroke-width=\&quot;0.5\&quot; data-type=\&quot;edge\&quot; data-node-from=\&quot;7\&quot; data-node-to=\&quot;9\&quot;&gt;&lt;/line&gt;&lt;line x1=\&quot;27\&quot; y1=\&quot;44\&quot; x2=\&quot;22\&quot; y2=\&quot;58\&quot; stroke=\&quot;black\&quot; stroke-width=\&quot;0.5\&quot; data-type=\&quot;edge\&quot; data-node-from=\&quot;9\&quot; data-node-to=\&quot;11\&quot;&gt;&lt;/line&gt;&lt;line x1=\&quot;65\&quot; y1=\&quot;29\&quot; x2=\&quot;59\&quot; y2=\&quot;57\&quot; stroke=\&quot;black\&quot; stroke-width=\&quot;0.5\&quot; data-type=\&quot;edge\&quot; data-node-from=\&quot;6\&quot; data-node-to=\&quot;12\&quot;&gt;&lt;/line&gt;&lt;line x1=\&quot;35\&quot; y1=\&quot;29\&quot; x2=\&quot;41\&quot; y2=\&quot;57\&quot; stroke=\&quot;black\&quot; stroke-width=\&quot;0.5\&quot; data-type=\&quot;edge\&quot; data-node-from=\&quot;7\&quot; data-node-to=\&quot;13\&quot;&gt;&lt;/line&gt;&lt;line x1=\&quot;59\&quot; y1=\&quot;57\&quot; x2=\&quot;41\&quot; y2=\&quot;57\&quot; stroke=\&quot;black\&quot; stroke-width=\&quot;0.5\&quot; data-type=\&quot;edge\&quot; data-node-from=\&quot;12\&quot; data-node-to=\&quot;13\&quot;&gt;&lt;/line&gt;&lt;line x1=\&quot;59\&quot; y1=\&quot;57\&quot; x2=\&quot;62\&quot; y2=\&quot;74\&quot; stroke=\&quot;black\&quot; stroke-width=\&quot;0.5\&quot; data-type=\&quot;edge\&quot; data-node-from=\&quot;12\&quot; data-node-to=\&quot;14\&quot;&gt;&lt;/line&gt;&lt;line x1=\&quot;62\&quot; y1=\&quot;74\&quot; x2=\&quot;65\&quot; y2=\&quot;93\&quot; stroke=\&quot;black\&quot; stroke-width=\&quot;0.5\&quot; data-type=\&quot;edge\&quot; data-node-from=\&quot;14\&quot; data-node-to=\&quot;16\&quot;&gt;&lt;/line&gt;&lt;line x1=\&quot;41\&quot; y1=\&quot;57\&quot; x2=\&quot;38\&quot; y2=\&quot;74\&quot; stroke=\&quot;black\&quot; stroke-width=\&quot;0.5\&quot; data-type=\&quot;edge\&quot; data-node-from=\&quot;13\&quot; data-node-to=\&quot;15\&quot;&gt;&lt;/line&gt;&lt;line x1=\&quot;38\&quot; y1=\&quot;74\&quot; x2=\&quot;35\&quot; y2=\&quot;93\&quot; stroke=\&quot;black\&quot; stroke-width=\&quot;0.5\&quot; data-type=\&quot;edge\&quot; data-node-from=\&quot;15\&quot; data-node-to=\&quot;17\&quot;&gt;&lt;/line&gt;&lt;circle r=\&quot;0.75\&quot; cx=\&quot;50\&quot; cy=\&quot;15\&quot; stroke-width=\&quot;0.1\&quot; data-type=\&quot;element node\&quot; data-element-id=\&quot;1\&quot; data-node-id=\&quot;1\&quot; data-label-name=\&quot;1\&quot;&gt;&lt;/circle&gt;&lt;circle r=\&quot;0.75\&quot; cx=\&quot;56\&quot; cy=\&quot;12\&quot; stroke-width=\&quot;0.1\&quot; data-type=\&quot;element node\&quot; data-element-id=\&quot;2\&quot; data-node-id=\&quot;2\&quot; data-label-name=\&quot;2\&quot;&gt;&lt;/circle&gt;&lt;circle r=\&quot;0.75\&quot; cx=\&quot;44\&quot; cy=\&quot;12\&quot; stroke-width=\&quot;0.1\&quot; data-type=\&quot;element node\&quot; data-element-id=\&quot;3\&quot; data-node-id=\&quot;3\&quot; data-label-name=\&quot;3\&quot;&gt;&lt;/circle&gt;&lt;circle r=\&quot;0.75\&quot; cx=\&quot;64\&quot; cy=\&quot;16\&quot; stroke-width=\&quot;0.1\&quot; data-type=\&quot;element node\&quot; data-element-id=\&quot;4\&quot; data-node-id=\&quot;4\&quot; data-label-name=\&quot;4\&quot;&gt;&lt;/circle&gt;&lt;circle r=\&quot;0.75\&quot; cx=\&quot;36\&quot; cy=\&quot;16\&quot; stroke-width=\&quot;0.1\&quot; data-type=\&quot;element node\&quot; data-element-id=\&quot;5\&quot; data-node-id=\&quot;5\&quot; data-label-name=\&quot;5\&quot;&gt;&lt;/circle&gt;&lt;circle r=\&quot;0.75\&quot; cx=\&quot;65\&quot; cy=\&quot;29\&quot; stroke-width=\&quot;0.1\&quot; data-type=\&quot;element node\&quot; data-element-id=\&quot;6\&quot; data-node-id=\&quot;6\&quot; data-label-name=\&quot;6\&quot;&gt;&lt;/circle&gt;&lt;circle r=\&quot;0.75\&quot; cx=\&quot;35\&quot; cy=\&quot;29\&quot; stroke-width=\&quot;0.1\&quot; data-type=\&quot;element node\&quot; data-element-id=\&quot;7\&quot; data-node-id=\&quot;7\&quot; data-label-name=\&quot;7\&quot;&gt;&lt;/circle&gt;&lt;circle r=\&quot;0.75\&quot; cx=\&quot;73\&quot; cy=\&quot;44\&quot; stroke-width=\&quot;0.1\&quot; data-type=\&quot;element node\&quot; data-element-id=\&quot;8\&quot; data-node-id=\&quot;8\&quot; data-label-name=\&quot;8\&quot;&gt;&lt;/circle&gt;&lt;circle r=\&quot;0.75\&quot; cx=\&quot;27\&quot; cy=\&quot;44\&quot; stroke-width=\&quot;0.1\&quot; data-type=\&quot;element node\&quot; data-element-id=\&quot;9\&quot; data-node-id=\&quot;9\&quot; data-label-name=\&quot;9\&quot;&gt;&lt;/circle&gt;&lt;circle r=\&quot;0.75\&quot; cx=\&quot;78\&quot; cy=\&quot;58\&quot; stroke-width=\&quot;0.1\&quot; data-type=\&quot;element node\&quot; data-element-id=\&quot;10\&quot; data-node-id=\&quot;10\&quot; data-label-name=\&quot;10\&quot;&gt;&lt;/circle&gt;&lt;circle r=\&quot;0.75\&quot; cx=\&quot;22\&quot; cy=\&quot;58\&quot; stroke-width=\&quot;0.1\&quot; data-type=\&quot;element node\&quot; data-element-id=\&quot;11\&quot; data-node-id=\&quot;11\&quot; data-label-name=\&quot;11\&quot;&gt;&lt;/circle&gt;&lt;circle r=\&quot;0.75\&quot; cx=\&quot;59\&quot; cy=\&quot;57\&quot; stroke-width=\&quot;0.1\&quot; data-type=\&quot;element node\&quot; data-element-id=\&quot;12\&quot; data-node-id=\&quot;12\&quot; data-label-name=\&quot;12\&quot;&gt;&lt;/circle&gt;&lt;circle r=\&quot;0.75\&quot; cx=\&quot;41\&quot; cy=\&quot;57\&quot; stroke-width=\&quot;0.1\&quot; data-type=\&quot;element node\&quot; data-element-id=\&quot;13\&quot; data-node-id=\&quot;13\&quot; data-label-name=\&quot;13\&quot;&gt;&lt;/circle&gt;&lt;circle r=\&quot;0.75\&quot; cx=\&quot;62\&quot; cy=\&quot;74\&quot; stroke-width=\&quot;0.1\&quot; data-type=\&quot;element node\&quot; data-element-id=\&quot;14\&quot; data-node-id=\&quot;14\&quot; data-label-name=\&quot;14\&quot;&gt;&lt;/circle&gt;&lt;circle r=\&quot;0.75\&quot; cx=\&quot;38\&quot; cy=\&quot;74\&quot; stroke-width=\&quot;0.1\&quot; data-type=\&quot;element node\&quot; data-element-id=\&quot;15\&quot; data-node-id=\&quot;15\&quot; data-label-name=\&quot;15\&quot;&gt;&lt;/circle&gt;&lt;circle r=\&quot;0.75\&quot; cx=\&quot;65\&quot; cy=\&quot;93\&quot; stroke-width=\&quot;0.1\&quot; data-type=\&quot;element node\&quot; data-element-id=\&quot;16\&quot; data-node-id=\&quot;16\&quot; data-label-name=\&quot;16\&quot;&gt;&lt;/circle&gt;&lt;circle r=\&quot;0.75\&quot; cx=\&quot;35\&quot; cy=\&quot;93\&quot; stroke-width=\&quot;0.1\&quot; data-type=\&quot;element node\&quot; data-element-id=\&quot;17\&quot; data-node-id=\&quot;17\&quot; data-label-name=\&quot;17\&quot;&gt;&lt;/circle&gt;&quot;
+  }
+]</textarea>
+      <div class="muted">Cũng có trong repo: <code>config/cvat_pose_labels.json</code></div>
+    </div>
+  </div>
+</section>
+
+<section id="phu" class="person" style="--c:var(--phu)">
+  <h2>Phú <span class="role">Annotator A</span></h2>
+  <div class="grid2">
+    <div class="box"><h4>Task <code>Phu-OMS</code> — ảnh trống, vẽ box từ đầu</h4>
+      <div class="chips"><span class="chip">d22_wb01.jpg</span><span class="chip">d22_wb02.jpg</span><span class="chip">d22_wb03.jpg</span><span class="chip">d22_wb04.jpg</span><span class="chip">d22_wb05.jpg</span></div></div>
+    <div class="box"><h4>Task <code>Phu-Pose</code> — skeleton 17 điểm</h4>
+      <div class="chips"><span class="chip pose">d22_wb01.jpg</span><span class="chip pose">d22_wb03.jpg</span><span class="chip pose">d22_wb04.jpg</span><span class="chip pose">d22_wb05.jpg</span></div></div>
+  </div>
+  <h3>Cần làm</h3>
+  <ol>
+    <li>Lấy dữ liệu và tạo 2 task như hướng dẫn ở trên.</li>
+    <li><b>OMS:</b> vẽ box cho <b>mọi</b> <code>person</code> (kể cả trẻ), <b>mọi</b> <code>child_seat</code> (kể cả ghế trống) và <code>item</code> rời (không phải bộ phận xe). Với mỗi box đặt đúng <code>seat</code>; với person đặt thêm <code>age</code>, <code>belt</code>, <code>can_review</code>. Tick <b>occluded</b> nếu bị che.</li>
+    <li><b>Pose:</b> mỗi người đủ scope có 1 skeleton. Thuộc tính <code>seat</code> của skeleton phải <b>trùng</b> seat của box person cùng ảnh trong task OMS của bạn.</li>
+    <li>Ghi lại ảnh nào có người <b>chưa đủ scope</b> pose và lý do (gửi kèm cho Trường).</li>
+    <li>Export → <code>Phu_oms.xml</code>, <code>Phu_pose.xml</code> → gửi Trường (bản before).</li>
+    <li>Sửa theo review của Trường, export lại, gửi bản after.</li>
+    <li>Viết báo cáo cá nhân <code>report/team/&lt;MSSV&gt;_&lt;HoTen&gt;.md</code>.</li>
+  </ol>
+</section>
+
+<section id="phuc" class="person" style="--c:var(--phuc)">
+  <h2>Phúc <span class="role">Annotator B</span></h2>
+  <div class="grid2">
+    <div class="box"><h4>Task <code>Phuc-OMS</code> — ảnh trống, vẽ box từ đầu</h4>
+      <div class="chips"><span class="chip">d22_wb06.jpg</span><span class="chip">d22_wb07.jpg</span><span class="chip">d22_wb08.jpg</span><span class="chip">d22_wb09.jpg</span><span class="chip">d22_wb10.jpg</span></div></div>
+    <div class="box"><h4>Task <code>Phuc-Pose</code> — skeleton 17 điểm</h4>
+      <div class="chips"><span class="chip pose">d22_wb08.jpg</span><span class="chip pose">d22_wb09.jpg</span><span class="chip pose">d22_wb13.jpg</span><span class="chip pose">d22_wb20.jpg</span></div></div>
+  </div>
+  <h3>Cần làm</h3>
+  <ol>
+    <li>Lấy dữ liệu và tạo 2 task như hướng dẫn ở trên.</li>
+    <li><b>OMS:</b> giống Phú — box cho mọi person, mọi child_seat (kể cả trống), item rời; đặt đủ thuộc tính.</li>
+    <li><b>Pose:</b> mỗi người đủ scope có 1 skeleton, <code>seat</code> trùng box person.
+      <ul>
+        <li><b>wb13 và wb20:</b> box OMS của 2 ảnh này do <b>Long</b> làm. Hỏi Long seat của từng người để đặt <code>seat</code> skeleton cho khớp.</li>
+      </ul></li>
+    <li>Ghi lại người chưa đủ scope pose và lý do.</li>
+    <li>Export → <code>Phuc_oms.xml</code>, <code>Phuc_pose.xml</code> → gửi Trường.</li>
+    <li>Sửa theo review, gửi bản after. Viết báo cáo cá nhân.</li>
+  </ol>
+  <div class="note">wb08 có Hiếu gán độc lập lần 2. <b>Không gửi file hay ảnh chụp nhãn của bạn cho Hiếu</b>, chỉ gửi cho Trường.</div>
+</section>
+
+<section id="long" class="person" style="--c:var(--long)">
+  <h2>Long <span class="role">Annotator C — sửa prelabel</span></h2>
+  <div class="box"><h4>Task <code>Long-OMS</code> — upload <code>work_noisy.xml</code> rồi sửa</h4>
+    <div class="chips"><span class="chip">wb11</span><span class="chip">wb12</span><span class="chip">wb13</span><span class="chip">wb14</span><span class="chip">wb15</span><span class="chip">wb16</span><span class="chip">wb17</span><span class="chip">wb18</span><span class="chip">wb19</span><span class="chip">wb20</span></div>
+    <span class="muted">Tên file đầy đủ: <code>d22_wb11.jpg</code> … <code>d22_wb20.jpg</code>. Không có task Pose.</span></div>
+  <h3>Cần làm</h3>
+  <ol>
+    <li>Lấy dữ liệu, tạo task OMS với 10 ảnh, <b>upload <code>work_noisy.xml</code></b> (CVAT 1.1).</li>
+    <li>Prelabel <b>cố ý sai</b>. Mở từng ảnh, đối chiếu với ảnh thật và guideline: sửa box lệch, xóa box thừa, vẽ thêm box thiếu, sửa thuộc tính.</li>
+    <li>Lỗi checker đã tìm ra (phải sửa):
+      <table>
+        <tr><th>Ảnh</th><th>Lỗi</th></tr>
+        <tr><td>wb11</td><td>person có <code>seat=S1</code> — camera không thấy S1. Xem hông ngồi ở đâu → S3/S4/S5.</td></tr>
+        <tr><td>wb12</td><td>person thứ 2 thiếu <code>belt</code>.</td></tr>
+        <tr><td>wb19</td><td>person thứ 2 thiếu <code>belt</code>.</td></tr>
+        <tr><td>wb14</td><td>2 person cùng S3 — sai seat hay người lớn bế trẻ? Xem ảnh.</td></tr>
+      </table></li>
+    <li><b>Kiểm kỹ wb13, wb17, wb18, wb20:</b> prelabel chỉ có child_seat/item, không có person. Nếu có trẻ trên ghế thì phải thêm box person <code>age=child</code>, bật <code>can_review</code>. Bỏ sót trẻ = Rework cả bài.</li>
+    <li>Checker không bắt được box lệch hay người bị bỏ sót → <b>phải nhìn ảnh</b>, không chỉ sửa 4 lỗi trên.</li>
+    <li>Báo cho <b>Phúc</b> seat của từng person ở wb13, wb20 (Phúc làm pose 2 ảnh này).</li>
+    <li>Ghi chú ngắn: mỗi ảnh đã sửa gì (giúp Trường viết review log).</li>
+    <li>Export → <code>Long_oms.xml</code> → gửi Trường. Sửa theo review, gửi bản after. Viết báo cáo cá nhân.</li>
+  </ol>
+  <div class="note">wb11, wb13, wb15, wb17 có Hiếu gán độc lập. <b>Không gửi file của bạn cho Hiếu.</b></div>
+</section>
+
+<section id="hieu" class="person" style="--c:var(--hieu)">
+  <h2>Hiếu <span class="role">Annotator D — gán độc lập lần 2</span></h2>
+  <div class="grid2">
+    <div class="box"><h4>Task <code>Hieu-OMS-lan2</code> — ảnh trống</h4>
+      <div class="chips"><span class="chip">d22_wb08.jpg</span><span class="chip">d22_wb11.jpg</span><span class="chip">d22_wb13.jpg</span><span class="chip">d22_wb15.jpg</span><span class="chip">d22_wb17.jpg</span></div></div>
+    <div class="box"><h4>Task <code>Hieu-Pose-lan2</code> — skeleton 17 điểm</h4>
+      <div class="chips"><span class="chip pose">d22_wb08.jpg</span><span class="chip pose">d22_wb13.jpg</span><span class="chip pose">d22_wb20.jpg</span></div></div>
+  </div>
+  <h3>Cần làm</h3>
+  <ol>
+    <li>Lấy dữ liệu, tạo 2 task. <b>Không upload <code>work_noisy.xml</code></b> — vẽ hoàn toàn từ ảnh.</li>
+    <li><b>Không xem</b> XML, ảnh chụp hay mô tả nhãn của Phúc/Long cho đến khi đã export và gửi cho Trường. Đây là yêu cầu của đề.</li>
+    <li>Gán OMS và pose theo cùng quy tắc của nhóm. Skeleton có <code>seat</code> trùng box person bạn vẽ.</li>
+    <li>Export → <code>Hieu_oms_lan2.xml</code>, <code>Hieu_pose_lan2.xml</code> → gửi <b>riêng cho Trường</b>.</li>
+    <li>Việc thêm:
+      <ul>
+        <li>Ghi chú calibration của cả nhóm (4 ảnh <code>d22_c01–c04</code>): lớp thấy được, seat, belt, ghế trống.</li>
+        <li>Nháp <code>TEAM.md</code> (họ tên, MSSV, vai trò 5 người) và mục “Seat map và bộ dữ liệu” trong <code>report/team/group_report.md</code>.</li>
+        <li>Nếu còn thời gian: công cụ bonus trong <code>src/</code> (cùng Trường).</li>
+      </ul></li>
+    <li>Viết báo cáo cá nhân.</li>
+  </ol>
+</section>
+
+<section id="truong" class="person" style="--c:var(--truong)">
+  <h2>Trường <span class="role">Lead + Reviewer</span></h2>
+  <ol>
+    <li><span class="done">✓ Đã xong:</span> cài môi trường, preflight, pytest, <code>install-pack</code> gói class-b, chạy checker trên prelabel.</li>
+    <li>Gửi <code>class-b-student.zip</code> cho cả nhóm (kênh riêng). Đổi tên repo theo quy ước <code>K5-&lt;Level&gt;-DAY22-CR7-OMS</code>, mời 4 bạn làm collaborator.</li>
+    <li>Chủ trì calibration 4 ảnh, chốt quy ước chung.</li>
+    <li>Nhận XML → gộp thành <code>exports/before/oms.xml</code> (20 ảnh) và <code>exports/before/pose.xml</code> (8 ảnh). Chạy <code>normalize</code> + <code>check</code>.</li>
+    <li>Đối chiếu bản Hiếu với Phúc (wb08), Long (wb11, 13, 15, 17) và pose wb08, 13, 20. Ghi mọi bất đồng vào <code>qc/review_log.csv</code>, quyết định đúng sai bằng ảnh.</li>
+    <li>Gửi danh sách sửa cho từng người. Nhận bản sửa → gộp <code>exports/after/</code>, chạy <code>check</code> và <code>compare</code>.</li>
+    <li>Điền <code>qc/qc_form.csv</code> (8 câu QC 4 có bằng chứng), viết <code>group_report.md</code>, chọn <b>Release / Hold / Rework</b>.</li>
+    <li><code>strip-metadata</code> → <code>verify-submission</code> → commit → tag <code>day22-submission</code> → push → cả nhóm nộp URL trên LMS.</li>
+  </ol>
+</section>
+
+<section id="quytac">
+  <h2>Quy tắc gán (cả nhóm dùng chung)</h2>
+  <div class="grid2">
+    <div class="box"><h4>Seat map — camera hàng ghế sau Renault Zoe</h4>
+      <table>
+        <tr><th>Seat</th><th>Vị trí</th></tr>
+        <tr><td><code>S3</code></td><td>ghế bên <b>trái ảnh</b></td></tr>
+        <tr><td><code>S4</code></td><td>ghế giữa (chỉ khi hông nằm giữa băng ghế)</td></tr>
+        <tr><td><code>S5</code></td><td>ghế bên <b>phải ảnh</b></td></tr>
+        <tr><td><code>S1</code>, <code>S2</code></td><td><b>Không bao giờ dùng</b> (camera không thấy hàng trước)</td></tr>
+      </table>
+      <p>Seat xác định theo chỗ <b>hông</b> đặt lên ghế, không theo đầu hay tay. CVAT mặc định <code>seat=S3</code> — <b>luôn kiểm lại</b>.</p></div>
+    <div class="box"><h4>Lớp và thuộc tính</h4>
+      <ul>
+        <li><code>person</code>: seat, age, belt, can_review.</li>
+        <li><code>child_seat</code>: seat. <b>Ghế trống vẫn phải vẽ.</b></li>
+        <li><code>item</code>: seat hoặc floor/other. Không vẽ bộ phận cố định của xe.</li>
+        <li>Box ôm <b>phần nhìn thấy</b>, không vẽ nốt phần bị che. Bị che thì tick <b>occluded</b>.</li>
+      </ul></div>
+    <div class="box"><h4>Age và can_review</h4>
+      <ul>
+        <li><code>age=child</code> khi là người nhỏ trên ghế trẻ/ghế sơ sinh. <b>Bật <code>can_review</code></b> cho mọi trẻ.</li>
+        <li>Người lớn bế trẻ: 2 box person cùng seat là hợp lệ, không xóa.</li>
+        <li>Không đoán tuổi theo kích thước pixel.</li>
+      </ul></div>
+    <div class="box"><h4>Belt</h4>
+      <ul>
+        <li><code>fastened</code>: chỉ khi <b>thấy dây chéo vai–hông</b>.</li>
+        <li><code>not_fastened</code>: vùng dây nhìn rõ nhưng không có dây.</li>
+        <li><code>unknown</code>: không đủ bằng chứng (bị che…).</li>
+      </ul></div>
+  </div>
+  <h3>Pose 17 điểm — đánh số theo trái/phải của ẢNH</h3>
+  <table>
+    <tr><th>ID</th><th>Điểm</th><th>ID</th><th>Điểm</th></tr>
+    <tr><td>1</td><td>mũi</td><td>10 / 11</td><td>cổ tay phải ảnh / trái ảnh</td></tr>
+    <tr><td>2 / 3</td><td>mắt phải ảnh / trái ảnh</td><td>12 / 13</td><td>hông phải ảnh / trái ảnh</td></tr>
+    <tr><td>4 / 5</td><td>tai phải ảnh / trái ảnh</td><td>14 / 15</td><td>gối phải ảnh / trái ảnh</td></tr>
+    <tr><td>6 / 7</td><td>vai phải ảnh / trái ảnh</td><td>16 / 17</td><td>cổ chân phải ảnh / trái ảnh</td></tr>
+    <tr><td>8 / 9</td><td>khuỷu phải ảnh / trái ảnh</td><td></td><td></td></tr>
+  </table>
+  <ul>
+    <li>ID <b>chẵn</b> = bên phải ảnh, ID <b>lẻ</b> = bên trái ảnh. Không theo trái/phải cơ thể người.</li>
+    <li>Trạng thái mỗi điểm: <b>visible</b> (thấy rõ), <b>occluded</b> (bị che nhưng còn suy được), <b>outside</b> (ra ngoài ảnh hoặc không suy được). Điểm outside bật cờ outside, <b>không</b> kéo về góc (0,0) rồi để visible.</li>
+    <li><b>Đủ scope</b> khi có ≥ 6/17 điểm visible và ít nhất một điểm đầu (ID 1–5) visible hoặc occluded. Có điểm đầu nhưng &lt; 6 visible → ghi <code>UNCERTAIN_SCOPE</code>, báo Trường, không xóa box OMS.</li>
+  </ul>
+</section>
+
+<section id="export">
+  <h2>Export và gửi file</h2>
+  <ol>
+    <li>Trong job bấm <b>Save</b> (<kbd>Ctrl</kbd>+<kbd>S</kbd>).</li>
+    <li>Về trang <b>Tasks</b> → task của bạn → <b>Actions → Export task dataset</b>.</li>
+    <li>Format: <b>CVAT for images 1.1</b>. <b>Tắt Save images.</b></li>
+    <li>Tải file ZIP, giải nén, lấy <code>annotations.xml</code>, đổi tên theo bảng:</li>
+  </ol>
+  <table>
+    <tr><th>Người</th><th>Bản lần đầu (before)</th><th>Bản sau review (after)</th></tr>
+    <tr><td>Phú</td><td><code>Phu_oms.xml</code>, <code>Phu_pose.xml</code></td><td><code>Phu_oms_after.xml</code>, <code>Phu_pose_after.xml</code></td></tr>
+    <tr><td>Phúc</td><td><code>Phuc_oms.xml</code>, <code>Phuc_pose.xml</code></td><td><code>Phuc_oms_after.xml</code>, <code>Phuc_pose_after.xml</code></td></tr>
+    <tr><td>Long</td><td><code>Long_oms.xml</code></td><td><code>Long_oms_after.xml</code></td></tr>
+    <tr><td>Hiếu</td><td><code>Hieu_oms_lan2.xml</code>, <code>Hieu_pose_lan2.xml</code></td><td>—</td></tr>
+  </table>
+  <div class="good"><b>Trước khi gửi, tự kiểm:</b> đủ số ảnh, tên ảnh dạng <code>d22_wbXX.jpg</code>, mọi person đã đặt seat/age/belt, không có S1/S2, mọi trẻ đã bật can_review, mỗi skeleton có đủ 17 điểm.</div>
+  <div class="note">Đã gửi bản before thì <b>giữ nguyên task</b>, không xóa. Sửa theo review trên chính task đó rồi export bản after.</div>
+</section>
+
+</main>
+<script>
+function cp(id){
+  const t=document.getElementById(id), ok=document.getElementById(id+'-ok');
+  const done=()=>{ok.textContent='Đã copy';setTimeout(()=>ok.textContent='',1800)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t.value).then(done,()=>{t.select();document.execCommand('copy');done()})}
+  else{t.select();document.execCommand('copy');done()}
+}
+</script>
+</body>
+</html>
