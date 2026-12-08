@@ -1,0 +1,33 @@
+image,issue,status,reason,reviewer
+d22_wb11.jpg,Prelabel: person b1 seat=S1 (checker E_SEAT_LAYOUT),fixed,Camera không thấy S1. Hông người nằm bên trái ảnh nên Long đổi thành S3; Hiếu gán độc lập cũng ra S3,Ngô Ngọc Trường
+d22_wb11.jpg,Prelabel thiếu person ở S5,fixed,"Ảnh có người lớn thứ hai ngồi bên phải ảnh; Long thêm box S5, Hiếu gán độc lập cũng có (IoU 0,97)",Ngô Ngọc Trường
+d22_wb12.jpg,Prelabel: person b2 thiếu belt (checker E_SCHEMA),fixed,"Long gán belt=not_fastened: thân người thấy rõ, không có dây chéo vai–hông",Ngô Ngọc Trường
+d22_wb12.jpg,Prelabel: box S5 gán person nhưng trong ảnh là thùng carton,fixed,"Long đổi lớp thành item, seat S5",Ngô Ngọc Trường
+d22_wb19.jpg,Prelabel: person b2 thiếu belt (checker E_SCHEMA),fixed,Long gán belt=not_fastened cho người ở S5,Ngô Ngọc Trường
+d22_wb19.jpg,Prelabel: box S3 gán person nhưng trong ảnh là túi xách,fixed,Long đổi thành item S3,Ngô Ngọc Trường
+d22_wb14.jpg,Prelabel: 2 person cùng S3 (checker R_DUP_SEAT),fixed,"Ảnh chỉ có một người lớn ở S3, không phải người lớn bế trẻ; Long xóa box trùng",Ngô Ngọc Trường
+d22_wb13.jpg,Prelabel bỏ sót trẻ trên child_seat S3,fixed,"Có trẻ ngồi trên ghế trẻ S3, bị che phần lớn; Long thêm person age=child, can_review=true; Hiếu cũng gán trẻ ở S3",Ngô Ngọc Trường
+d22_wb15.jpg,Prelabel: person S5 gán adult và thiếu child_seat S5,fixed,"Người ở S5 là trẻ ngồi trên ghế trẻ; Long đổi age=child, bật can_review và thêm child_seat S5. Hiếu gán độc lập trùng lớp và seat",Ngô Ngọc Trường
+d22_wb16.jpg,Prelabel: box S3 gán person adult fastened nhưng trong ảnh là túi đỏ,fixed,"Không có người trong ảnh; Long đổi thành item S3, giữ child_seat S5 trống",Ngô Ngọc Trường
+d22_wb17.jpg,Prelabel bỏ sót trẻ trên child_seat S3,fixed,"Long thêm person S3 age=child, can_review=true; Hiếu gán độc lập cũng có trẻ ở S3 (IoU 0,97)",Ngô Ngọc Trường
+d22_wb18.jpg,Prelabel bỏ sót trẻ sơ sinh trên child_seat S3,fixed,"Long thêm person S3 age=child, can_review=true",Ngô Ngọc Trường
+d22_wb20.jpg,Prelabel bỏ sót trẻ trên child_seat S5,fixed,"Long thêm person S5 age=child, can_review=true; child_seat S3 để trống vẫn giữ box",Ngô Ngọc Trường
+d22_wb08.jpg,"Bất đồng box trẻ S3 giữa Phúc và Hiếu (IoU 0,83)",fixed,"Đối chiếu ảnh hai box đều ôm người trẻ. Phúc chỉnh box sau review thành (142, 230, 346, 588), gần trùng box của Hiếu",Ngô Ngọc Trường
+d22_wb13.jpg,"Bất đồng box trẻ S3 giữa Long và Hiếu (IoU 0,77)",fixed,"Trẻ bị chăn che phần lớn. Long nới box thành (167, 382, 339, 604) để ôm cả phần thân nhìn thấy dưới chân, gần box của Hiếu",Ngô Ngọc Trường
+d22_wb15.jpg,"Bất đồng box trẻ S5 giữa Long và Hiếu (IoU 0,78)",ignored,Reviewer xem lại ảnh và giữ box của Long; hai bản khác nhau ở mép phải (x 841 so với 790). Ghi nhận rủi ro IoU với gold ở box này,Ngô Ngọc Trường
+d22_wb15.jpg,"Bất đồng belt trẻ S5: Long unknown, Hiếu not_fastened",ignored,"Giữ belt=unknown của Long: trẻ ngồi ghế trẻ có đai riêng của ghế, không thấy dây xe không đủ chứng minh trẻ không được cài; thiếu bằng chứng thì unknown",Ngô Ngọc Trường
+d22_wb17.jpg,"Bất đồng belt trẻ S3: Long unknown, Hiếu not_fastened",ignored,"Giữ belt=unknown của Long: trẻ ngồi ghế trẻ có đai riêng của ghế, không thấy dây xe không đủ chứng minh trẻ không được cài; thiếu bằng chứng thì unknown",Ngô Ngọc Trường
+d22_wb15.jpg,"Bất đồng belt người lớn S3: Long not_fastened, Hiếu unknown",ignored,"Giữ belt=not_fastened của Long: thân người lớn nhìn thấy, không có dây chéo vai–hông",Ngô Ngọc Trường
+d22_wb11.jpg,"Bất đồng cờ occluded của 2 person: Long bật, Hiếu tắt",ignored,"Nhóm chốt theo quy ước của Long: bật occluded khi một phần thân không nhìn thấy, kể cả do khung ảnh cắt hoặc người khác che",Ngô Ngọc Trường
+d22_wb15.jpg,Bất đồng cờ occluded: child_seat S5 và person S3,ignored,Giữ bản của Long: child_seat bị trẻ che nên occluded=true; người lớn S3 bị khung ảnh cắt nên occluded=true theo quy ước nhóm,Ngô Ngọc Trường
+d22_wb17.jpg,"Bất đồng cờ occluded child_seat S3: Long bật, Hiếu tắt",ignored,Giữ bản của Long: ghế trẻ bị trẻ ngồi che nên occluded=true,Ngô Ngọc Trường
+d22_wb13.jpg,"Bất đồng cờ occluded child_seat S3: Long bật, Hiếu tắt",ignored,Giữ bản của Long: ghế trẻ bị trẻ ngồi che nên occluded=true,Ngô Ngọc Trường
+d22_wb03.jpg,person S3 gán age=child nhưng không ngồi ghế trẻ; cùng nhân vật ở wb19 gán adult,fixed,"Phú đổi age=adult và tắt can_review sau review, thống nhất với cùng nhân vật ở wb19. Guideline chỉ gán child khi là người nhỏ trên ghế trẻ",Ngô Ngọc Trường
+d22_wb18.jpg,"child_seat S5 nằm trong vùng rất tối, chưa thấy rõ ghế trẻ",ignored,"Long mở ảnh gốc, tăng độ sáng và xác nhận đây là ghế trẻ thật, đang trống. Giữ box, không tick occluded",Ngô Ngọc Trường
+d22_wb03.jpg,"Pose S3: 5/17 điểm visible, có mốc đầu (checker R_SCOPE)",confirmed,"UNCERTAIN_SCOPE: người ngồi trong vùng tối, phần thân dưới khó thấy. Giữ skeleton và box OMS, ghi lý do trong báo cáo nhóm",Ngô Ngọc Trường
+d22_wb08.jpg,"Bất đồng pose S5 giữa Phúc và Hiếu: điểm 2, 3, 4, 12, 13 visible/occluded; điểm 5, 7, 14 lệch hơn 20 px",fixed,"Người lớn cúi đầu, mắt và tai không thấy trực tiếp: reviewer đổi điểm 2, 3, 4 sang occluded trên bản after. Giữ tọa độ của Phúc; hông 12, 13 giữ visible vì vị trí hông thấy được ở cạp quần. Các điểm 5, 7, 14 lệch nhau dưới ngưỡng occluded nên giữ bản Phúc",Ngô Ngọc Trường
+d22_wb08.jpg,"Bất đồng pose S3 giữa Phúc và Hiếu: điểm 3, 7, 12, 13 visible/occluded; điểm 5 occluded/outside",ignored,"Giữ bản Phúc: trẻ nhìn nghiêng sang trái, vai 7 và hông 12, 13 thấy được trên ghế trẻ; tai trái ảnh 5 khuất sau đầu nhưng còn suy được nên occluded, không phải outside",Ngô Ngọc Trường
+d22_wb20.jpg,"Bất đồng pose S5 giữa Phúc và Hiếu: điểm 4, 8, 13 visible/occluded",ignored,"Giữ bản Phúc: khuỷu 8 thấy rõ phía trước thân, tai 4 và hông 13 thấy được. Khác biệt chỉ là visible/occluded, vị trí hai bản gần trùng",Ngô Ngọc Trường
+d22_wb13.jpg,Hiếu không gán pose độc lập lần 2 cho trẻ S3,ignored,"Trẻ nằm ngược trong ghế, đầu bị chăn che hoàn toàn: không có mốc đầu ID 1–5 visible hay occluded có căn cứ, chỉ thấy chân và tất. Hiếu và reviewer cùng xem ảnh (tăng sáng) và kết luận người này không đủ scope pose nên không vẽ skeleton",Ngô Ngọc Trường
+d22_wb13.jpg,"Skeleton S3 của Phúc đánh các điểm đầu 1, 2, 3, 5 là visible nhưng đầu trẻ bị chăn che",fixed,"Đối chiếu ảnh tăng sáng: chỉ thấy chân, gối và tất; mặt và tai không nhìn thấy, không suy được vị trí. Người này không đủ scope (thiếu mốc đầu). Reviewer xóa skeleton wb13 khỏi exports/after/pose.xml, giữ box person OMS",Ngô Ngọc Trường
+d22_wb04.jpg,Checker R_PENDING: can_review đã bật cho trẻ,ignored,"Đúng quy định: trẻ trên ghế trẻ phải bật can_review. Áp dụng tương tự wb05, wb08, wb13, wb15, wb17, wb18, wb20",Ngô Ngọc Trường

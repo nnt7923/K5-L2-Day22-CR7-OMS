@@ -47,12 +47,61 @@ Quy ước nhóm thống nhất khi calibration:
 
 ## Before/after và ca khó
 
-Ghi tên ảnh, mã annotation khi có, bất đồng giữa hai lượt gán và cách reviewer xử lý. Nêu trường hợp pose chưa đủ scope kèm bằng chứng.
+Nguồn số liệu: `reports/before`, `reports/after`, `reports/compare/compare.json` và [qc/review_log.csv](../../qc/review_log.csv) (31 dòng, mã annotation theo `work/after/boxes.jsonl`).
+
+| | Before | After |
+|---|---:|---:|
+| Ảnh OMS / pose | 20 / 8 | 20 / 8 |
+| Box | 41 | 41 |
+| Skeleton | 9 | 8 |
+| ERROR | 0 | 0 |
+| REVIEW | 10 | 9 |
+
+REVIEW còn lại ở bản after: 8 dòng `R_PENDING` là 8 trẻ đã bật `can_review` (đúng quy định) và 1 dòng `R_SCOPE` ở pose wb03 S3.
+
+**Prelabel `work_noisy.xml` (wb11–wb20).** Checker chỉ báo 3 ERROR và 1 REVIEW: wb11 `seat=S1`, wb12 và wb19 thiếu `belt`, wb14 hai person cùng S3. Long đối chiếu ảnh và tìm thêm các lỗi checker không bắt được: 3 box `person` thực chất là đồ vật (thùng carton wb12, túi wb16, túi wb19), 1 người bị bỏ sót (wb11 S5) và 5 trẻ bị bỏ sót hoặc gán sai tuổi (wb13, wb15, wb17, wb18, wb20). Tất cả đã sửa trước bản before.
+
+**Đối chiếu hai lượt gán độc lập.** Hiếu gán lại từ ảnh trống trên OMS wb08, wb11, wb13, wb15, wb17 và pose wb08, wb20. Pose wb13 Hiếu không vẽ vì người trong ảnh không đủ scope (xem mục Pose chưa đủ scope).
+
+- OMS khớp hoàn toàn về số box, lớp và seat trên 5 ảnh. IoU từng cặp 0,77–0,99.
+- Box trẻ lệch nhiều nhất: wb08 (IoU 0,83), wb13 (0,77), wb15 (0,78). wb08 và wb13 đã chỉnh sau review. wb15 reviewer giữ box của Long; hai bản lệch ở mép phải (x 841 so với 790), ghi nhận là rủi ro IoU với gold.
+- `belt` của trẻ wb15, wb17: Long `unknown`, Hiếu `not_fastened`. Nhóm giữ `unknown` vì trẻ ngồi ghế trẻ có đai riêng, không thấy dây xe chưa đủ chứng minh trẻ không cài.
+- Cờ `occluded`: nhóm chốt bật khi một phần thân bị che hoặc bị khung ảnh cắt; `child_seat` có trẻ ngồi là occluded.
+- Pose wb08 S5: người lớn cúi đầu, reviewer đổi điểm mắt và tai 2, 3, 4 sang `occluded` trên bản after. Pose wb08 S3 và wb20 S5: chỉ khác visible/occluded, vị trí gần trùng, giữ bản của Phúc.
+
+**Kiểm chéo ngoài danh sách độc lập.** wb03 S3 được gán `child` dù ngồi ghế thường; cùng nhân vật ở wb19 gán `adult`. Theo guideline chỉ gán child cho người nhỏ trên ghế trẻ, nên Phú đổi wb03 thành `adult`, tắt `can_review`. wb18 `child_seat` S5 nằm trong vùng rất tối; Long tăng sáng ảnh gốc và xác nhận đó là ghế trẻ trống, giữ box.
+
+**Pose chưa đủ scope.** wb03 S3 (`736df97a23bc2eb4-p1`): có mốc đầu nhưng chỉ 5/17 điểm visible vì người ngồi trong vùng tối, thân dưới khó thấy. Ghi `UNCERTAIN_SCOPE`, giữ skeleton và box OMS. wb13 S3: trẻ nằm ngược trong ghế, đầu bị chăn che hoàn toàn, chỉ thấy chân và tất. Không có mốc đầu ID 1–5 nên người này không đủ scope. Bản before của Phúc có skeleton với các điểm đầu đánh visible; Hiếu và reviewer xem ảnh tăng sáng, kết luận không thấy đầu, nên xóa skeleton này khỏi bản after và giữ box person OMS. Các skeleton còn lại đều đủ scope (từ 9/17 điểm visible trở lên).
 
 ## QC và quyết định bàn giao
 
-Liên kết phiếu QC và review log. Ghi Release, Hold hoặc Rework cùng căn cứ.
+- Phiếu QC 4: [qc/qc_form.csv](../../qc/qc_form.csv), 8/8 mục `yes` kèm bằng chứng.
+- Review log: [qc/review_log.csv](../../qc/review_log.csv), 18 `fixed`, 13 `ignored` có lý do, 1 `confirmed` (wb03 R_SCOPE), không còn mục `open`.
+
+**Đề xuất: Release.** Bản OMS và pose cuối qua schema, `check` báo 0 ERROR, `verify-submission` đạt. Không còn trẻ bị bỏ sót; 8 trẻ đều có `can_review`. Mọi bất đồng giữa hai lượt gán độc lập đã được quyết trên ảnh và ghi lý do. Hai người không đủ scope pose (wb03 S3, wb13 S3) có nguyên nhân và bằng chứng. Rủi ro còn lại cho C2: box trẻ wb15 và các box trẻ nhỏ có thể dưới ngưỡng IoU 0,85 so với gold; nếu tỷ lệ lỗi box của Coach vượt 5% thì quyết định chuyển sang Hold theo rubric.
 
 ## Phân công và lệnh chạy lại
 
-Liên kết TEAM.md. Ghi lệnh dùng để chuẩn hóa, chạy checker và kiểm bài nộp.
+Phân công chi tiết ở [TEAM.md](../../TEAM.md). Mỗi thành viên gán trên CVAT local, export CVAT for images 1.1 vào `exports/individual/before/` và `exports/individual/after/`. Trưởng nhóm gộp bằng `src/merge_cvat.py`.
+
+```text
+python -m oms_lab install-pack --pack "../class-b-student"
+python -m oms_lab normalize --input data/prelabels/work_noisy.xml --manifest work/images.jsonl --out work/noisy
+python -m oms_lab check --input work/noisy --out reports/noisy --config config/lab.yaml
+
+python src/merge_cvat.py --out exports/before/oms.xml --expect 20 exports/individual/before/Phu_oms.xml exports/individual/before/Phuc_oms.xml exports/individual/before/Long_oms.xml
+python src/merge_cvat.py --out exports/before/pose.xml --expect 8 exports/individual/before/Phu_pose.xml exports/individual/before/Phuc_pose.xml
+python src/merge_cvat.py --out exports/after/oms.xml --expect 20 exports/individual/after/Phu_oms_after.xml exports/individual/after/Phuc_oms_after.xml exports/individual/after/Long_oms_after.xml
+python src/merge_cvat.py --out exports/after/pose.xml --expect 8 exports/individual/after/Phu_pose_after.xml exports/individual/after/Phuc_pose_after.xml
+
+python -m oms_lab normalize --input exports/before --manifest work/images.jsonl --out work/before
+python -m oms_lab check --input work/before --out reports/before --config config/lab.yaml
+python -m oms_lab normalize --input exports/after --manifest work/images.jsonl --out work/after
+python -m oms_lab check --input work/after --out reports/after --config config/lab.yaml
+python -m oms_lab compare --before reports/before --after reports/after --out reports/compare
+
+python -m oms_lab strip-metadata
+python -m oms_lab verify-submission
+```
+
+Sau khi gộp `exports/after/pose.xml`, reviewer sửa trạng thái điểm 2, 3, 4 của skeleton wb08 S5 sang `occluded` và xóa skeleton wb13 S3 không đủ scope (cả hai ghi trong review log).
